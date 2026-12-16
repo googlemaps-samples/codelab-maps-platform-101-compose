@@ -1,24 +1,32 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.compose.compiler)
-    kotlin("kapt")
+    alias(libs.plugins.ksp)
     alias(libs.plugins.hilt.android)
     alias(libs.plugins.secrets.gradle.plugin)
 }
 
 android {
     namespace = "com.example.mountainmarkers"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.example.mountainmarkers"
         minSdk = 24
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 1
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // Resource-enabled host tests do not receive the Secrets plugin's variant placeholders.
+        // The plugin overrides this fallback for app variants when a real key is configured.
+        manifestPlaceholders["MAPS_API_KEY"] = "YOUR_API_KEY"
         vectorDrawables {
             useSupportLibrary = true
         }
@@ -34,8 +42,8 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
     buildFeatures {
         compose = true
@@ -57,13 +65,13 @@ android {
 // Accessing the kotlin extension to configure compiler options
 kotlin {
     compilerOptions {
-        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8)
+        jvmTarget.set(JvmTarget.JVM_17)
     }
 }
 
-// Allow references to generated code
-kapt {
-    correctErrorTypes = true
+// Align kotlin-metadata-jvm with Kotlin 2.5.0 so Hilt's aggregating javac processor reads 2.5 metadata.
+configurations.configureEach {
+    resolutionStrategy.force(libs.kotlin.metadata.jvm)
 }
 
 dependencies {
@@ -96,7 +104,7 @@ dependencies {
 
     // Hilt
     implementation(libs.hilt.android)
-    kapt(libs.hilt.android.compiler)
+    ksp(libs.hilt.android.compiler)
     implementation(libs.kotlin.reflect)
 
     // Google Maps Compose library

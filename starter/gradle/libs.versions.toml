@@ -17,18 +17,19 @@
 
 [versions]
 # Build-related plugins
-android-application = "8.13.2"
-kotlin-android = "2.3.20"
-hilt-android = "2.58"
+android-application = "9.5.3"
+kotlin = "2.5.0"
+ksp = "2.3.15"
+hilt-android = "2.61"
 # TODO: add secrets gradle plugin version
 
 # AndroidX
-core-ktx = "1.18.0"
-lifecycle-runtime-ktx = "2.10.0"
-activity-compose = "1.12.4"
+core-ktx = "1.19.1"
+lifecycle-runtime-ktx = "2.11.1"
+activity-compose = "1.13.0"
 
 # Compose
-compose-bom = "2026.06.00"
+compose-bom = "2026.12.00"
 
 # Testing
 junit = "4.13.2"
@@ -64,6 +65,7 @@ hilt-android-compiler = { module = "com.google.dagger:hilt-android-compiler", ve
 
 # Kotlin. This library is used for reflection.
 kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect" }
+kotlin-metadata-jvm = { module = "org.jetbrains.kotlin:kotlin-metadata-jvm", version.ref = "kotlin" }
 
 # Testing. These libraries are used for running unit and instrumentation tests.
 junit = { module = "junit:junit", version.ref = "junit" }
@@ -85,7 +87,7 @@ maps-utils-ktx = { module = "com.google.maps.android:maps-utils-ktx", version.re
 [plugins]
 # Build-related plugins. These plugins are used to build the application.
 android-application = { id = "com.android.application", version.ref = "android-application" }
-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin-android" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 hilt-android = { id = "com.google.dagger.hilt.android", version.ref = "hilt-android" }
-compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin-android" }
+compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 # TODO: add secrets plugin entry
