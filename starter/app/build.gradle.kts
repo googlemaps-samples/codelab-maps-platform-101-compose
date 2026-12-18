@@ -1,20 +1,25 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.compose.compiler)
-    kotlin("kapt")
+    alias(libs.plugins.ksp)
     alias(libs.plugins.hilt.android)
     // TODO: Add the secrets plugin
 }
 
 android {
     namespace = "com.example.mountainmarkers"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.example.mountainmarkers"
         minSdk = 24
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 1
         versionName = "1.0"
 
@@ -34,11 +39,8 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
-    }
-    kotlinOptions {
-        jvmTarget = "1.8"
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
     buildFeatures {
         compose = true
@@ -57,9 +59,16 @@ android {
     }
 }
 
-// Allow references to generated code
-kapt {
-    correctErrorTypes = true
+// Accessing the kotlin extension to configure compiler options
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
+    }
+}
+
+// Align kotlin-metadata-jvm with Kotlin 2.5.0 so Hilt's aggregating javac processor reads 2.5 metadata.
+configurations.configureEach {
+    resolutionStrategy.force(libs.kotlin.metadata.jvm)
 }
 
 dependencies {
@@ -72,6 +81,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.material.icons.core)
 
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
@@ -88,12 +98,12 @@ dependencies {
 
     // Hilt
     implementation(libs.hilt.android)
-    kapt(libs.hilt.android.compiler)
+    ksp(libs.hilt.android.compiler)
     implementation(libs.kotlin.reflect)
 
     // Google Maps SDK -- these are here for the data model.  Remove these dependencies and replace
     // with the compose versions.
-    // TODO: Replace with the Google Maps Compose libraries.
+    // TODO: Replace with the Google Maps Compose library dependencies.
     implementation(libs.play.services.maps)
     // KTX for the Maps SDK for Android library
     implementation(libs.maps.ktx)
