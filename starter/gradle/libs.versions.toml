@@ -24,9 +24,9 @@ hilt-android = "2.61"
 # TODO: add secrets gradle plugin version
 
 # AndroidX
-core-ktx = "1.19.1"
+core-ktx = "1.20.0"
 lifecycle-runtime-ktx = "2.11.1"
-activity-compose = "1.13.0"
+activity-compose = "1.13.1"
 
 # Compose
 compose-bom = "2026.12.00"
@@ -42,8 +42,8 @@ espresso-core = "3.7.0"
 # Google Maps
 # TODO: replace with Google Maps compose version
 play-services-maps = "20.1.0"
-maps-ktx = "5.2.1"
-maps-utils-ktx = "5.2.1"
+maps-ktx = "5.2.2"
+maps-utils-ktx = "5.2.2"
 
 [libraries]
 # AndroidX. These libraries provide core Android functionality, lifecycle management, and Compose integration.

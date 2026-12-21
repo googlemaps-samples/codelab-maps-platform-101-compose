@@ -24,9 +24,9 @@ hilt-android = "2.61"
 secrets-gradle-plugin = "2.0.1"
 
 # AndroidX
-core-ktx = "1.19.1"
+core-ktx = "1.20.0"
 lifecycle-runtime-ktx = "2.11.1"
-activity-compose = "1.13.0"
+activity-compose = "1.13.1"
 
 # Compose
 compose-bom = "2026.12.00"
